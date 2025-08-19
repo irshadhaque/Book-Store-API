@@ -2,11 +2,14 @@ const express = require('express');
 require('dotenv').config();
 const app = express();
 const connectDB = require('./db/index.db.js');
+const bookRoutes = require('./routes/books.routes.js');
 
 const port = process.env.PORT || 4000;
 
+app.use(express.json());
+
 connectDB().then(() => {
-        app.on("error", (error) => {                //listener
+        app.on("error", (error) => {
             console.log("ERROR : ", error);
             throw error;
         })
@@ -17,8 +20,8 @@ connectDB().then(() => {
     })
     .catch((err) => {
         console.log("MONGO DB connection failure!!", err);
-    });
-app.get('/', (req, res) => {
-    res.send('Hello World');
-})
+});
+
+//book routes...e.g.--/api/books/get
+app.use('/api/books', bookRoutes);
 
